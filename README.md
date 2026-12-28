@@ -2,6 +2,8 @@
 
 Pipeline em Python que coleta dados públicos do Pix na API do Banco Central, trata esses dados, carrega em um banco PostgreSQL e alimenta um dashboard no Power BI.
 
+> **Em reconstrução:** a extração já foi refeita. O tratamento, a carga e a execução automática descritos abaixo ainda estão sendo trazidos da versão anterior.
+
 
 <!-- Adicione aqui o print do dashboard:
 ![Dashboard do Pix no Power BI](docs/dashboard.png)
@@ -17,7 +19,7 @@ flowchart LR
     D --> E[Dashboard<br/>Power BI]
 ```
 
-1. **Extração** (`src/extract.py`): consulta as estatísticas de um mês do Pix.
+1. **Extração** (`src/extract.py`): consulta as estatísticas do Pix dos últimos meses e tenta de novo quando a API falha.
 2. **Tratamento** (`src/transform.py`): renomeia colunas, remove duplicados e linhas incompletas e ajusta datas e tipos.
 3. **Carga** (`src/load.py`): grava no banco com upsert, para que executar de novo o mesmo mês não duplique registros.
 
@@ -47,22 +49,22 @@ Cada linha é um grupo de transações, não uma transação individual:
 
 ### Limitações
 
-- **Recorte dos dados:** cada execução busca no máximo 5.000 linhas do mês. Os números podem não representar o total do Pix no país.
-- **Defasagem:** o Banco Central leva de 2 a 3 meses para publicar os dados, por isso o pipeline busca o mês de dois meses atrás.
+- **Volume:** cada execução busca até 100.000 linhas. Em dezembro de 2026, quatro meses de dados somavam cerca de 53 mil.
+- **Defasagem:** o Banco Central pode levar até 3 meses para publicar os dados. Por isso, o pipeline pede tudo o que foi publicado a partir de 4 meses atrás, o que também recupera meses recentes que tenham faltado.
 - **Cobertura:** a fonte não inclui transações liquidadas fora do SPI, ou seja, nos livros do próprio participante.
 
 ## Como executar
 
 ### Pré-requisitos
 
-- Python 3.11 ou superior
+- Python 3.13 ou superior
 - Conta no [Supabase](https://supabase.com)
 
 ### 1. Clonar o repositório
 
 ```bash
-git clone <URL-DO-REPOSITORIO>
-cd <PASTA-DO-REPOSITORIO>
+git clone https://github.com/pc-hernandez/Pix-Data-Pipeline-ETL-and-Dashboard.git
+cd Pix-Data-Pipeline-ETL-and-Dashboard
 ```
 
 ### 2. Criar o ambiente e instalar as dependências
@@ -70,12 +72,12 @@ cd <PASTA-DO-REPOSITORIO>
 No Windows:
 
 ```powershell
-python -m venv venv
-venv\Scripts\activate
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-No Linux ou macOS, ative o ambiente com `source venv/bin/activate`.
+No Linux ou macOS, ative o ambiente com `source .venv/bin/activate`.
 
 ### 3. Criar a tabela
 
