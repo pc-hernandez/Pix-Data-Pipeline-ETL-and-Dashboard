@@ -2,7 +2,6 @@
 
 Pipeline em Python que coleta dados públicos do Pix na API do Banco Central, trata esses dados, carrega em um banco PostgreSQL e alimenta um dashboard no Power BI.
 
-Projeto final da faculdade.
 
 <!-- Adicione aqui o print do dashboard:
 ![Dashboard do Pix no Power BI](docs/dashboard.png)
@@ -126,11 +125,3 @@ Para usar o GitHub Actions, cadastre `SUPABASE_URL` e `SUPABASE_KEY` em **Settin
 ├── main.py                      # executa o pipeline
 └── requirements.txt
 ```
-
-## Próximos passos
-
-- [ ] Trocar o Supabase por PostgreSQL local com Docker
-- [ ] Buscar todas as linhas do mês, com paginação
-- [ ] Recarregar automaticamente os meses que faltarem
-- [ ] Melhorar o tratamento de erros da API e da carga
-- [ ] Adicionar testes
