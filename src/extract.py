@@ -54,15 +54,18 @@ def ler_dados(url: str):
         except requests.exceptions.Timeout:
             logging.exception("A API demorou demais para responder!")
             raise
+        except requests.exceptions.JSONDecodeError:
+            logging.exception("Problema no corpo da resposta, não é recebimento json")
+            raise
         except requests.exceptions.RequestException:
-            logging.exception("Ocorreu outro erro na requisição:")
+            logging.exception("Ocorreu outro erro na requisição")
             raise
 
 
 if __name__ == "__main__":
     logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(message)s",
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(message)s",
     )
 
     url = montar_url()
