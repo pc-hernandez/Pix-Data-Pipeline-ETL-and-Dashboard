@@ -6,7 +6,7 @@ Pipeline em Python que coleta dados públicos do Pix na API do Banco Central, tr
 
 
 <!-- Adicione aqui o print do dashboard:
-![Dashboard do Pix no Power BI](docs/dashboard.png)
+![Dashboard do Pix no Power BI](imagens/dashboard.png)
 -->
 
 ## Como funciona

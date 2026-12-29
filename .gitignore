@@ -17,3 +17,9 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Anotações pessoais (ficam só neste computador)
+docs/
+
+# Dados de teste salvos da API
+dados/
